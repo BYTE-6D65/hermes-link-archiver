@@ -1,0 +1,5 @@
+name: link-archiver
+version: 1.0.0
+description: Auto-captures URLs from web tool calls, classifies by domain group, and archives to vault reference directory.
+provides_hooks:
+  - post_tool_call

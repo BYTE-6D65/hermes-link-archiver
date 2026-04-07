@@ -1,0 +1,75 @@
+# Domain groups and their archival behavior.
+# Add/remove domains freely. group_type determines the handler.
+#
+# capture modes:
+#   archive  — save URL + full analysis to vault
+#   log      — save URL + title only, skip analysis
+#   skip     — ignore entirely
+
+groups:
+  code:
+    capture: archive
+    domains:
+      - github.com
+      - gitlab.com
+      - bitbucket.org
+      - codeberg.org
+      - sourcehut.org
+
+  docs:
+    capture: archive
+    domains:
+      - docs.python.org
+      - developer.mozilla.org
+      - rust-lang.org
+      - doc.rust-lang.org
+      - docs.rs
+      - go.dev
+      - docs.microsoft.com
+      - developer.apple.com
+      - docs.docker.com
+      - kubernetes.io
+      - docs.aws.amazon.com
+
+  research:
+    capture: archive
+    domains:
+      - arxiv.org
+      - scholar.google.com
+      - semanticscholar.org
+      - paperswithcode.com
+      - openreview.net
+      - acm.org
+      - ieee.org
+
+  ai_ml:
+    capture: archive
+    domains:
+      - huggingface.co
+      - openai.com
+      - anthropic.com
+      - deepmind.google
+      - arxiv.org
+      - paperswithcode.com
+
+  social:
+    capture: log
+    domains:
+      - x.com
+      - twitter.com
+      - reddit.com
+      - news.ycombinator.com
+      - lobste.rs
+
+  reference:
+    capture: archive
+    domains:
+      - stackoverflow.com
+      - stackexchange.com
+      - wikipedia.org
+      - wiki.archlinux.org
+      - man7.org
+
+  general:
+    capture: log
+    domains: []  # catch-all for unmatched domains
