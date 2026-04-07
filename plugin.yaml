@@ -3,3 +3,8 @@ version: 1.0.0
 description: Auto-captures URLs from web tool calls, classifies by domain group, and archives to vault reference directory.
 provides_hooks:
   - post_tool_call
+
+# Per-install config — edit these for your setup
+config:
+  vault_root: ~/Library/Mobile Documents/com~apple~CloudDocs/agents
+  agent_name: Vesper

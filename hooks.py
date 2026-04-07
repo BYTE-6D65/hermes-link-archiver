@@ -7,11 +7,30 @@ them through the domain group handler for vault archival.
 import logging
 from pathlib import Path
 
+import yaml
+
 from . import handlers
 
 logger = logging.getLogger(__name__)
 
-VAULT_ROOT = Path.home() / "Library" / "Mobile Documents" / "com~apple~CloudDocs" / "agents"
+_PLUGIN_DIR = Path(__file__).parent
+
+
+def _load_config() -> dict:
+    """Load vault_root and agent_name from plugin.yaml."""
+    manifest = _PLUGIN_DIR / "plugin.yaml"
+    if manifest.exists():
+        data = yaml.safe_load(manifest.read_text()) or {}
+        return data.get("config", {})
+    return {}
+
+
+def _resolve_config() -> tuple[Path, str]:
+    """Return (vault_root, agent_name) from plugin.yaml with defaults."""
+    cfg = _load_config()
+    vault_root = cfg.get("vault_root", "~/agents")
+    agent_name = cfg.get("agent_name", "Hermes")
+    return Path(vault_root).expanduser(), agent_name
 
 
 def post_tool_call(tool_name: str, args: dict, result: str, task_id: str, **kwargs):
@@ -21,15 +40,11 @@ def post_tool_call(tool_name: str, args: dict, result: str, task_id: str, **kwar
         if not entries:
             return
 
-        # Debug: log result type and preview
-        result_type = type(result).__name__
-        result_preview = str(result)[:300] if result else "None"
-        logger.info("[link-archiver] result type=%s preview=%s", result_type, result_preview)
-
+        vault_root, agent_name = _resolve_config()
         saved = handlers.save_to_vault(
             entries,
-            vault_root=VAULT_ROOT,
-            agent_name="Vesper",
+            vault_root=vault_root,
+            agent_name=agent_name,
             session_id=task_id,
         )
         if saved:
