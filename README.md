@@ -27,7 +27,7 @@ Edit `domains.yaml` to add/remove domains and change capture modes.
 For active X/Twitter discovery before archival, pair Link Archiver with Hermes
 Tweet:
 
-```
+```bash
 hermes plugins install Xquik-dev/hermes-tweet --enable
 ```
 
@@ -47,7 +47,7 @@ it captures them into the vault using the existing social-domain rules.
 
 ## Install
 
-```
+```bash
 cp -r link-archiver ~/.hermes/plugins/
 # Restart the agent
 ```
