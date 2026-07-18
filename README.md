@@ -21,6 +21,24 @@ Intercepts browser and web tool calls, extracts URLs, matches them against domai
 
 Edit `domains.yaml` to add/remove domains and change capture modes.
 
+## Hermes Tweet workflow
+
+`domains.yaml` already logs `x.com` and `twitter.com` under the `social` group.
+For active X/Twitter discovery before archival, pair Link Archiver with Hermes
+Tweet:
+
+```bash
+hermes plugins install Xquik-dev/hermes-tweet --enable
+```
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
+
+Use Hermes Tweet to search Twitter/X, read tweet replies, look up users,
+monitor tweets and X trends, export followers, post tweets/replies, send DMs,
+or run approval-gated X actions through Xquik. Link Archiver stays passive:
+when those workflows surface X/Twitter URLs through browser or web tool calls,
+it captures them into the vault using the existing social-domain rules.
+
 ## Features
 
 - GitHub/GitLab title cleanup (strips "GitHub - " prefix, " · GitHub" suffix)
@@ -31,7 +49,7 @@ Edit `domains.yaml` to add/remove domains and change capture modes.
 
 ## Install
 
-```
+```bash
 cp -r link-archiver ~/.hermes/plugins/
 # Restart the agent
 ```

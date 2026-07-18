@@ -37,7 +37,7 @@ def _match_domain(domain: str, config: dict) -> tuple[str, str]:
 
     Returns (group_type, capture_mode). Falls back to ("general", "log").
     """
-    domain = domain.lower().lstrip("www.")
+    domain = domain.lower().removeprefix("www.")
 
     for group_name, group_cfg in config.get("groups", {}).items():
         if domain in [d.lower() for d in group_cfg.get("domains", [])]:
