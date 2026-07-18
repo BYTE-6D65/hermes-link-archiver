@@ -31,6 +31,8 @@ Tweet:
 hermes plugins install Xquik-dev/hermes-tweet --enable
 ```
 
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
+
 Use Hermes Tweet to search Twitter/X, read tweet replies, look up users,
 monitor tweets and X trends, export followers, post tweets/replies, send DMs,
 or run approval-gated X actions through Xquik. Link Archiver stays passive:
